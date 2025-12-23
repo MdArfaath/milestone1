@@ -1,0 +1,63 @@
+{
+  "name": "salesorderust",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap/cds": "^9",
+    "express": "^4",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-salesorder": "cds watch --open salesorderapp.salesorder/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-salesorderapi": "cds watch --open salesord.salesorderapi/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "ZAPI_SALES_ORDER_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/ZAPI_SALES_ORDER_SRV",
+        "credentials": {
+          "destination": "S4H",
+          "path": "/sap/opu/odata/sap/API_SALES_ORDER_SRV"
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "manager1": {
+            "password": "manager123",
+            "roles": [
+              "Manager"
+            ]
+          },
+          "employee1": {
+            "password": "employee123",
+            "roles": [
+              "Employee"
+            ]
+          }
+        }
+      },
+      "[production]": {
+        "auth": "xsuaa"
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/salesorder",
+    "app/salesorderapi"
+  ]
+}

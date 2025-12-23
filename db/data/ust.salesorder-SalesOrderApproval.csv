@@ -1,0 +1,4 @@
+ID,salesOrderId,salesOrg,soldToParty,netValue,Currency_code,approvalStatus,approverComment,createdAt,createdBy,modifiedAt,modifiedBy
+69396,18,Amez,647,54300,USD,Approved,Satisfactory,2025-01-05T09:00:00Z,admin,2025-01-05T09:00:00Z,admin
+63426,23,UST,693,100000,INR,Rejected,Ok,2024-01-05T09:00:00Z,admin,2024-01-05T09:00:00Z,admin
+

@@ -1,0 +1,19 @@
+{
+  "requires": {
+    "auth": {
+      "kind": "mocked",
+      "users": {
+        "employee@test.com": {
+          "password": "employee@123",
+          "ID": "employee@test.com",
+          "roles": ["Employee"]
+        },
+        "manager@test.com": {
+          "password": "manager@123",
+          "ID": "manager@test.com",
+          "roles": ["Manager"]
+        }
+      }
+    }
+  }
+}
